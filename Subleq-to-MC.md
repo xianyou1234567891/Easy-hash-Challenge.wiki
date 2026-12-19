@@ -33,57 +33,17 @@ subleq a b c   # mem[b] -= mem[a]; if mem[b] <= 0: goto c
 
 ## 验证方法
 
-验证在**虚拟机或物理机**上执行，SUBLEQ 是这些机器的**真实 ISA**，
-宿主仅运行 VM / 烧录 FPGA，**不参与 SUBLEQ 语义**。
+验证在虚拟机或物理机上执行，SUBLEQ 是这些机器的真实 ISA，宿主不参与 SUBLEQ 语义。Python 仅用于生成 `.hex`、反汇编、计算 sha256、diff 日志，不参与执行验证。
 
-- **执行载体**：QEMU 自定义机器 `qemu-system-subleq`（VM）
-  或 FPGA 板 `<板号>`（物理机）
-- **SUBLEQ 地位**：机器指令，由 VM/物理机直接执行
-- **加载方式**：`-kernel xxx.hex`（VM）或烧录 `.bin`（FPGA）
-- **Python 角色**：仅用于生成 `.hex`、反汇编、计算 sha256、diff 日志，
-  **不参与执行验证**
-
-### 复现命令
+每阶段需给出可复现命令，例如：
 
 ```bash
-# VM 路径
 qemu-system-subleq -kernel stage1.hex -serial stdio
-
-# FPGA 路径（可选）
-iceprog fpga/subleq.bin
 ```
-
-每阶段命令
-
-阶段 命令 期望
-1 qemu-system-subleq -kernel stage1.hex -serial stdio OK
-2 qemu-system-subleq -kernel gas_simple.hex -serial stdio < test.asm expected.hex
-3 qemu-system-subleq -kernel gas_full.hex -serial stdio < prog.s prog.o → 链接成功
-4 qemu-system-subleq -kernel cc.hex -serial stdio < test.c test.hex 可运行
-5 三轮自举 cc1/cc2/cc3 cc2 == cc3
-6 qemu-system-subleq -kernel unix.img -serial stdio 进入 shell
-7 qemu-system-subleq -kernel mc_compat.hex -serial stdio -- -version <当前版本号﹥ 帧哈希匹配
-
-判定标准
-
-1. 输出匹配：stdout == expected/<stage>.txt（字节级）
-2. 退出码：0
-3. 哈希：sha256(stdout) == expected/<stage>.sha256
-4. 来源可信：附 trace.log（pc + 指令 + IO），证明输出由指令流产生
-5. 可复现：连续运行 3 次，输出 + 哈希一致
-
-反伪造说明
-
-· Python 不参与执行，仅做生成器/日志工具
-· trace 日志记录每条 SUBLEQ 指令的 pc、操作数、IO，
-  评审可据此确认输出由指令流产生
-· FPGA 路径附逻辑分析仪波形（物理信号，不可伪造）
-
-最终验证
 
 ```python
 assert qemu_subleq_run("unix.img").shell_ready
-assert qemu_subleq_run("mc_compat.hex", args=["--version", "26.4"]).frame_hash == EXPECTED
+assert qemu_subleq_run("mc_compat.hex", args=["--version", <当前版本号>]).frame_hash == EXPECTED
 ```
 
 并附输出日志、截图/录屏、sha256 校验值。
