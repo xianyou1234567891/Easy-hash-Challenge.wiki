@@ -1,8 +1,8 @@
 Welcome to the Easy-hash-Challenge wiki!
 
-#Subleq to Minecraft Challenge
+# Subleq to Minecraft Challenge
 
-##题目
+## 题目
 
 从单指令集计算机 SUBLEQ 出发，仅用一条指令：
 
@@ -22,7 +22,7 @@ subleq a b c   # mem[b] -= mem[a]; if mem[b] <= 0: goto c
 6. Unix 操作系统：在自举工具链上实现最小 Unix-like 内核与用户态，至少含启动、内存管理、进程/调度、文件系统、系统调用、基础 shell。
 7. 运行 Minecraft：在该 OS 上运行 MC（或等价兼容实现），能进入世界并完成基本交互。
 
-##规则
+## 规则
 
 · 起点必须是 SUBLEQ（单指令 subleq），不得直接借用现成 OS/编译器/虚拟机绕过底层。
 · 每一阶段必须能独立运行验证，并给出源码/二进制/日志/截图。
@@ -88,6 +88,6 @@ assert qemu_subleq_run("mc_compat.hex", args=["--version", "26.4"]).frame_hash =
 
 并附输出日志、截图/录屏、sha256 校验值。
 
-##奖品
+## 奖品
 
 第一个提交完整可复现链条（或通过全部阶段验收）的人，会在 README 中置顶致谢，并记录其各阶段提交哈希与运行截图。
