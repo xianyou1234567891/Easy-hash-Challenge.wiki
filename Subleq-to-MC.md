@@ -62,7 +62,7 @@ iceprog fpga/subleq.bin
 4 qemu-system-subleq -kernel cc.hex -serial stdio < test.c test.hex 可运行
 5 三轮自举 cc1/cc2/cc3 cc2 == cc3
 6 qemu-system-subleq -kernel unix.img -serial stdio 进入 shell
-7 qemu-system-subleq -kernel mc_compat.hex -serial stdio -- -version 26.4 帧哈希匹配
+7 qemu-system-subleq -kernel mc_compat.hex -serial stdio -- -version <当前版本号﹥ 帧哈希匹配
 
 判定标准
 
